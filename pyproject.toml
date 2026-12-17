@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "s5-sai-032-visit-minutes-eval"
+version = "0.1.0"
+description = "Offline evaluation dataset and CLI harness for visit_minutes extraction (S5-SAI-032)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.entry-points."s5_eval.tasks"]
+visit_minutes = "app.modules.sai.eval.registry:get_visit_minutes_task"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+"app.modules.sai.eval" = ["*.json", "*.yaml"]
+
+[tool.setuptools.data-files]
+"share/s5-sai-032/data/eval" = ["data/eval/visit_minutes.jsonl"]
+"share/s5-sai-032/evals/suites/sai.visit_minutes" = [
+    "evals/suites/sai.visit_minutes/suite.yaml",
+    "evals/suites/sai.visit_minutes/cases.jsonl",
+]
+"share/s5-sai-032/reports" = [
+    "reports/visit_minutes_eval_report.md",
+    "reports/metrics.json",
+    "reports/error_analysis.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

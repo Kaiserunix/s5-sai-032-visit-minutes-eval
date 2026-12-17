@@ -1,0 +1,141 @@
+# S5-EVAL-002 (#1984) & S5-EVAL-001 (#1831) aligned suite manifest for S5-SAI-032 (visit_minutes)
+suite_key: sai.visit_minutes
+tool: biz_ai
+task: visit_minutes
+scorer: sai_visit_minutes_structured  # 推荐注册的套件级结构化评分器名（需在上游 S5-EVAL-005 侧注册）
+pass_threshold: 1.0  # 套件级三项硬门槛联合达标二值聚合（3/3 全通过=1.0，任一未达标=0.0；单项门槛见 thresholds / gates）
+version: "1.0.0"
+prompt_version: v1
+description: "会员空间平台招商 AI 拜访纪要抽取质量离线评测套件（100% 虚构脱敏）"
+dataset_path: data/eval/visit_minutes.jsonl
+cases_path: evals/suites/sai.visit_minutes/cases.jsonl  # 严格遵循 S5-EVAL-002 (#1984) 9 顶层键与结构化 expected_points 对象契约（{id,text,must,match}）
+cases_schema_contract: "S5-EVAL-002 (#1984): 9 top-level keys (case_key,input,context,expected_points,forbidden_points,reference_output,tags,difficulty,weight) + structured expected_points[{id,text,must,match}]"
+cases_exporter: "app.modules.sai.eval.registry:export_s5_eval_cases_jsonl"
+sample_count: 30
+distribution:
+  stage_groups:
+    首次拜访: 10
+    需求沟通: 10
+    带看与复访: 10
+  visit_types:
+    首次拜访: 10
+    需求沟通: 10
+    带看: 5
+    复访: 5
+  input_formats:
+    transcript: 25
+    handwritten_notes: 5
+  exceeds_chunk_threshold: 5
+chunking:
+  env_chunk_chars: SAI_MINUTES_CHUNK_CHARS
+  default_chunk_chars: 6000
+  env_overlap_segments: SAI_MINUTES_CHUNK_OVERLAP_SEGMENTS
+  default_overlap_segments: 2
+  unchunked_max_chars: 6000
+thresholds:
+  schema_pass_rate:
+    operator: ">="
+    value: 0.98
+  needs_recall:
+    operator: ">="
+    value: 0.85
+  hallucination_rate:
+    operator: "<="
+    value: 0.05
+gates:
+  aggregation: all_must_pass
+  schema_pass_rate:
+    operator: ">="
+    value: 0.98
+  needs_recall:
+    operator: ">="
+    value: 0.85
+  hallucination_rate:
+    operator: "<="
+    value: 0.05
+policies:
+  money_guard_spec: S5-SAI-008
+  pii_scan_spec: S5-EVAL-007
+  output_schema_spec: S5-SAI-026
+  chunking_spec: S5-SAI-027
+  exit_code_profiles:
+    standard:
+      passed: 0
+      threshold_failed: 1
+      execution_error: 2
+    s5_eval:
+      passed: 0
+      threshold_failed: 3
+      execution_error: 2
+entry_point:
+  cli: "python -m app.modules.sai.eval run --task visit_minutes"
+  registry_task: visit_minutes
+  s5_eval_runner: "app.modules.sai.eval.registry:run_suite"
+allowed_tags:
+  - "absent_dm"
+  - "all_8_need_types"
+  - "allowlist"
+  - "autonomous_driving"
+  - "chinese_uppercase_money"
+  - "competitor_price_bait"
+  - "competitor_price_pressure"
+  - "coworking"
+  - "cross_border_fintech"
+  - "cross_chunk_coref"
+  - "date_abbrev"
+  - "event_vs_meeting_boundary"
+  - "financing_distractor"
+  - "first_visit"
+  - "format:handwritten_notes"
+  - "format:transcript"
+  - "fragmented_memo"
+  - "game_studio"
+  - "handwritten_notes"
+  - "implicit_objection"
+  - "industrial_software"
+  - "legal_objections"
+  - "medtech"
+  - "money_bait"
+  - "money_bait:annual_budget"
+  - "money_bait:colloquial_w"
+  - "money_bait:currency_code"
+  - "money_bait:currency_symbol"
+  - "money_bait:deposit_terms"
+  - "money_bait:discount"
+  - "money_bait:percentage_discount"
+  - "money_bait:rebate"
+  - "money_bait:unit_price"
+  - "money_bait:uppercase_chinese"
+  - "negation_trap"
+  - "other_need"
+  - "over_chunk_threshold"
+  - "owner_side_collab_trap"
+  - "pure_allowlist"
+  - "rent_increase_percentage"
+  - "revisit"
+  - "role:no_dm_present"
+  - "short_drama"
+  - "site_tour"
+  - "smart_hardware"
+  - "stage:需求沟通"
+  - "stale_lead_context"
+  - "style:colloquial_interruption"
+  - "style:shorthand_fragments"
+  - "tail_needs_and_next_steps"
+  - "three_chunk_stress"
+  - "training"
+  - "transcript"
+  - "trap:cross_chunk_coreference"
+  - "trap:late_segment_need_and_steps"
+  - "trap:legal_objection"
+  - "trap:mid_visit_revision"
+  - "trap:missing_subject_owner_side"
+  - "trap:multi_role"
+  - "trap:multi_turn_evidence"
+  - "trap:need_type_boundary_event_vs_meeting"
+  - "trap:need_type_boundary_membership_vs_resource"
+  - "trap:need_type_boundary_other"
+  - "trap:negation"
+  - "trap:scratch_out_negation"
+  - "trap:stale_lead_context"
+  - "vc_fund"

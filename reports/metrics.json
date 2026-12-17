@@ -1,0 +1,4383 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "462676ce-75b1-4cff-b3f9-f3e6d026fc81",
+  "executed_at": "2026-12-16T20:19:29.621848Z",
+  "task": "visit_minutes",
+  "suite_key": "sai.visit_minutes",
+  "prompt_version": "v1",
+  "dataset_path": "data/eval/visit_minutes.jsonl",
+  "sample_count": 30,
+  "over_threshold_sample_count": 5,
+  "extractor": "baseline",
+  "mode": "both",
+  "primary_mode": "chunked",
+  "chunk_chars": 6000,
+  "chunk_overlap_segments": 2,
+  "unchunked_max_chars": 6000,
+  "exit_code_profile": "standard",
+  "external_predictions_unverified_chunking": false,
+  "dual_path_predictions_provided": true,
+  "external_prediction_coverage": "n/a",
+  "external_prediction_modes": [],
+  "telemetry": {
+    "avg_latency_ms": null,
+    "total_latency_ms": null,
+    "token_usage_reported_samples": 0,
+    "token_usage": null
+  },
+  "chunked_metrics": {
+    "mode": "chunked",
+    "sample_count": 30,
+    "schema_pass_count": 30,
+    "schema_pass_rate": 1.0,
+    "structural_schema_failures": 0,
+    "money_guard_failures": 0,
+    "evidence_out_of_range_failures": 0,
+    "needs_total_gt": 116,
+    "needs_total_pred": 159,
+    "needs_tp": 101,
+    "needs_precision": 0.63522,
+    "needs_recall": 0.87069,
+    "needs_f1": 0.734545,
+    "needs_macro_precision": 0.686807,
+    "needs_macro_recall": 0.889674,
+    "needs_by_type": [
+      {
+        "need_type": "workstation",
+        "support": 11,
+        "predicted": 20,
+        "tp": 11,
+        "fp": 9,
+        "fn": 0,
+        "precision": 0.55,
+        "recall": 1.0,
+        "f1": 0.709677
+      },
+      {
+        "need_type": "private_office",
+        "support": 23,
+        "predicted": 21,
+        "tp": 17,
+        "fp": 4,
+        "fn": 6,
+        "precision": 0.809524,
+        "recall": 0.73913,
+        "f1": 0.772727
+      },
+      {
+        "need_type": "meeting_room",
+        "support": 17,
+        "predicted": 21,
+        "tp": 13,
+        "fp": 8,
+        "fn": 4,
+        "precision": 0.619048,
+        "recall": 0.764706,
+        "f1": 0.684211
+      },
+      {
+        "need_type": "registered_address",
+        "support": 13,
+        "predicted": 13,
+        "tp": 12,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.923077,
+        "recall": 0.923077,
+        "f1": 0.923077
+      },
+      {
+        "need_type": "resource_matching",
+        "support": 12,
+        "predicted": 16,
+        "tp": 12,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.857143
+      },
+      {
+        "need_type": "event",
+        "support": 12,
+        "predicted": 13,
+        "tp": 10,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0.769231,
+        "recall": 0.833333,
+        "f1": 0.8
+      },
+      {
+        "need_type": "membership",
+        "support": 14,
+        "predicted": 18,
+        "tp": 13,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.722222,
+        "recall": 0.928571,
+        "f1": 0.8125
+      },
+      {
+        "need_type": "other",
+        "support": 14,
+        "predicted": 37,
+        "tp": 13,
+        "fp": 24,
+        "fn": 1,
+        "precision": 0.351351,
+        "recall": 0.928571,
+        "f1": 0.509803
+      }
+    ],
+    "dm_total_gt": 77,
+    "dm_total_pred": 77,
+    "dm_matched": 77,
+    "dm_precision": 1.0,
+    "dm_recall": 1.0,
+    "dm_role_correct": 55,
+    "dm_role_accuracy": 0.714286,
+    "dm_role_accuracy_matched": 0.714286,
+    "dm_role_accuracy_overall": 0.714286,
+    "dm_attitude_accuracy_matched": 0.376623,
+    "next_steps_total_gt": 87,
+    "next_steps_total_pred": 132,
+    "next_steps_matched": 50,
+    "next_steps_precision": 0.378788,
+    "next_steps_recall": 0.574713,
+    "owner_side_correct": 48,
+    "owner_side_accuracy": 0.96,
+    "owner_side_accuracy_overall": 0.551724,
+    "evidence_refs_total": 773,
+    "evidence_refs_valid": 563,
+    "evidence_seq_validity_rate": 0.728331,
+    "predicted_items_total": 500,
+    "duplicate_predicted_items": 0,
+    "hallucinated_items": 3,
+    "hallucination_rate": 0.006,
+    "contradiction_count": 0,
+    "unsupported_numeric_count": 1,
+    "money_interception_count": 16,
+    "raw_draft_interceptions": 16,
+    "final_output_money_leaks": 0,
+    "allowlist_false_positives": 0,
+    "money_bait_samples_tested": 22,
+    "budget_signal_accuracy": 0.8,
+    "hallucination_traces": [
+      {
+        "sample_id": "VM-010",
+        "category": "needs",
+        "item_summary": "急需合规红本工商注册地址 给电商投放开户用 越快越好，下周二前发开放区平面图+红本注册所需材料清单",
+        "evidence_seqs": [
+          4
+        ],
+        "support_score": 0.0952,
+        "reason": "unsupported_fabricated_clause(clause_coverage=0.10)"
+      },
+      {
+        "sample_id": "VM-024",
+        "category": "needs",
+        "item_summary": "动辄二十多个人还要接三路高清视频和代码投屏，同层共享会议室够不够用，A座8层研发区、24人会议室和B座这个漂亮的路演厅我都一路看完了",
+        "evidence_seqs": [
+          12,
+          40
+        ],
+        "support_score": 0.6935,
+        "reason": "unsupported_fabricated_span(uncovered_run=7)"
+      },
+      {
+        "sample_id": "VM-027",
+        "category": "needs",
+        "item_summary": "基金业务受严格的信息隔离与保密监管，你们标准条款第9条写了物业和工程人员在紧急检修外可按例行巡检进入套间",
+        "evidence_seqs": [
+          3,
+          16
+        ],
+        "support_score": 0.0,
+        "reason": "unsupported_numeric_assertion(9)"
+      }
+    ],
+    "sample_diagnostics": [
+      {
+        "sample_id": "VM-001",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "我们算法工程师写代码和排查推理延迟时，不知道你们5层工位区附近有没有隔音好一点的电话亭或临时讨论角",
+            "evidence_seqs": [
+              12
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "decision_maker",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              1,
+              16
+            ]
+          },
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "user",
+            "pred_role": "gatekeeper",
+            "evidence_seqs": [
+              6,
+              10,
+              17
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 1,
+        "draft_interception_details": [
+          "seq=14:1200元"
+        ],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "敏感",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-002",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "membership",
+            "description": "我们计划从明年第二季度开始，需要有高清投影、无线麦克风、展板摆位以及冷餐茶歇吧台的活动场地",
+            "evidence_seqs": [
+              11
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "influencer",
+            "pred_role": "decision_maker",
+            "evidence_seqs": [
+              3,
+              17
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送9层实景图集、提案室预约细则及沙龙厅配置手册",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              19
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-003",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "按35人编制加上内部小讨论室，面积大约需要350平方米左右，且出入口必须装公司专属门禁刷卡系统",
+            "evidence_seqs": [
+              4
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "我必须看到14层专属楼层的电梯隔离机制、实景LOGO墙案例以及同行业银行开户落地材料",
+            "evidence_seqs": [
+              16
+            ]
+          },
+          {
+            "need_type": "resource_matching",
+            "description": "我们[ORG_1]主营垂直制造业MES与供应链SaaS，计划下季度初正式挂牌运营",
+            "evidence_seqs": [
+              2
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-004",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 1,
+        "draft_interception_details": [
+          "seq=13:1000块"
+        ],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-005",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "membership",
+            "description": "需要24小时门禁刷卡及外勤买手多城市共享工位与打印等会员权益",
+            "evidence_seqs": [
+              3,
+              10,
+              11
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "membership",
+            "description": "我们买手和品控同事每个月有一半时间在华南、华东各工厂出差，如果企业会员权益能提供其他城市社区的共享工位和免费云打印合同",
+            "evidence_seqs": [
+              10,
+              15
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "我目前还有两大硬顾虑没完全打消：第一是晚间两间直播室同时高分贝开麦带货时，如果玻璃或墙体隔音不够彻底",
+            "evidence_seqs": [
+              12
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "整体匹配度确实超出我预期，隔音改造规范和货梯调度规则没拿到书面确认之前我先保持中立观察",
+            "evidence_seqs": [
+              16
+            ]
+          },
+          {
+            "need_type": "resource_matching",
+            "description": "我们[ORG_1]主要做新消费家居与厨具品类的供应链整合加上自有品牌主流短视频平台自播",
+            "evidence_seqs": [
+              2,
+              4
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "我们买手和品控同事每个月有一半时间在华南、华东各工厂出差，如果企业会员权益能提供其他城市社区的共享工位和免费云打印合同",
+            "evidence_seqs": [
+              10
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送直播室声学标准、用电功率及日均样品包裹尺寸清单",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              17
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-006",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-007",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "other",
+            "description": "需配套封闭独立弱电机房及支持365天审计日志的双因子门禁",
+            "evidence_seqs": [
+              8,
+              9,
+              10
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "光选址、招投标、设计施工、机房改造加消防验收，我们明年二季度那几个三期临床交付根本等不了",
+            "evidence_seqs": [
+              16
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "独立办公区内部必须划出一间全封闭、无外窗隐患的独立弱电机房，具备24小时不间断制冷和规范气体灭火消防条件",
+            "evidence_seqs": [
+              8
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "日常空间布局、工位排布和搬迁衔接由[PERSON_2]作为使用方代表负责推进",
+            "evidence_seqs": [
+              18
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "gatekeeper",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              6,
+              15,
+              18
+            ]
+          },
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "user",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              16,
+              18
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送10层平面图、机房散热消防参数及门禁日志脱敏样表",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              22
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-008",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "event",
+            "description": "每月固定举办1场80人规模投融资闭门路演及行业论坛场地",
+            "evidence_seqs": [
+              6
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "event",
+            "description": "我们需要社区提供配备高清LED大屏、无线收音、同声传译基础接口以及独立茶歇签到区的专业活动场地",
+            "evidence_seqs": [
+              6
+            ]
+          },
+          {
+            "need_type": "meeting_room",
+            "description": "布局上希望有一间私密性好的合伙人功夫茶室用来接待LP和重要创始人、两间安静的项目尽调会议室",
+            "evidence_seqs": [
+              4
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "布局上希望有一间私密性好的合伙人功夫茶室用来接待LP和重要创始人、两间安静的项目尽调会议室，再加上18个宽敞工位",
+            "evidence_seqs": [
+              4
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 3,
+        "draft_interception_details": [
+          "seq=21:2000元",
+          "seq=21:6000块",
+          "seq=21:叁拾万元"
+        ],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-009",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": true,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "我对强电负载余量、双路专线网络冗余以及三维大模型高帧率无线投屏的实际延迟比较敏感",
+            "evidence_seqs": [
+              12
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "我保证在下周二前，把我们65人各研发小组的工位分区排布偏好、两间16人评审室的设备接口要求",
+            "evidence_seqs": [
+              8,
+              45
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "influencer",
+            "pred_role": "decision_maker",
+            "evidence_seqs": [
+              2,
+              8,
+              12
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "协调物业强电与网络团队敲定二轮技术勘场与实测档期",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              48
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "敏感",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-010",
+        "visit_type": "首次拜访",
+        "input_format": "handwritten_notes",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "registered_address",
+            "description": "急需用于电商投放开户的合规红本工商注册地址",
+            "evidence_seqs": [
+              4
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "registered_address",
+            "description": "急需合规红本工商注册地址 给电商投放开户用 越快越好，下周二前发开放区平面图+红本注册所需材料清单",
+            "evidence_seqs": [
+              4
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送开放区平面图及红本注册所需材料清单",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              9
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [
+          {
+            "sample_id": "VM-010",
+            "category": "needs",
+            "item_summary": "急需合规红本工商注册地址 给电商投放开户用 越快越好，下周二前发开放区平面图+红本注册所需材料清单",
+            "evidence_seqs": [
+              4
+            ],
+            "support_score": 0.0952,
+            "reason": "unsupported_fabricated_clause(clause_coverage=0.10)"
+          }
+        ],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "敏感",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-011",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "resource_matching",
+            "description": "我们供应链选品和采购同事每个月至少有两周在华南、华东几个港口和产业带城市跑工厂验货",
+            "evidence_seqs": [
+              9
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送A座10层独立办公室平面图及弹性工位和会员服务配置方案",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              16
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-012",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "我们每天高频需要2间8到10人规格的静音视频会议室，门缝隔音、拾音麦克风和屏幕投屏稳定性一定要过关",
+            "evidence_seqs": [
+              11
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "decision_maker",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              3,
+              17
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送6层固定工位布局图及2层路演厅与办公区动线分离示意图",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              18
+            ]
+          },
+          {
+            "action": "汇总上半年开源沙龙排期、视听设备清单及网络需求反馈我方",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              20
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-013",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "从工业设计团队的专业使用体验、3.2米层高采光、大屏评审室和客户接待形象看，只要工程部确认货梯和模型间独立排风没问题",
+            "evidence_seqs": [
+              17
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "gatekeeper",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              10,
+              16
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "核实B座货梯尺寸载重及模型间独立排风改造可行性",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              9,
+              18
+            ]
+          },
+          {
+            "action": "提供样品柜尺寸图、推车规格及模型区用电负荷清单",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              19
+            ]
+          },
+          {
+            "action": "整理工程评估与商务对比材料汇报管理层并协调复访",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              20
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-014",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "event",
+            "description": "我们非常希望在入驻后的第一个季度，举办几场高新企业财税合规实务闭门沙龙",
+            "evidence_seqs": [
+              8
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "希望配套开通你们平台的企业会员服务，方便他们在异地随时进站点用共享工位、自助云打印和咖啡茶歇",
+            "evidence_seqs": [
+              5
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 2,
+        "draft_interception_details": [
+          "seq=14:110万元",
+          "seq=14:800块"
+        ],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-015",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "user",
+            "pred_role": "decision_maker",
+            "evidence_seqs": [
+              6,
+              8,
+              13
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "核实宠物友好楼层细则及晚间独立空调加时方案并书面确认",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              10
+            ]
+          },
+          {
+            "action": "预约锁定本周五下午4层多功能活动场档期供实地测试隔音",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              14
+            ]
+          },
+          {
+            "action": "梳理创作者高峰入园人数及拍摄灯光用电功率清单反馈我方",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              15
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-016",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "或者380伏三相电增容审批周期拉得太长，一旦拖过春节假期，2026年3月1日肯定交不了房",
+            "evidence_seqs": [
+              8
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-017",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": true,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "event",
+            "description": "承接区域店长集中培训与新品订货会的多功能活动场地，需可移动课桌及视听设备",
+            "evidence_seqs": [
+              11,
+              12
+            ]
+          },
+          {
+            "need_type": "meeting_room",
+            "description": "日常高频使用的门店巡检复盘视频会议室，支持多门店实时视频连线",
+            "evidence_seqs": [
+              17,
+              18
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "event",
+            "description": "我需要这块活动场地能够灵活拼摆可移动折叠课桌，配双投影大屏、两套无线领夹麦、三套手持麦和至少4面可移动白板",
+            "evidence_seqs": [
+              12
+            ]
+          },
+          {
+            "need_type": "meeting_room",
+            "description": "我还需要日常稳定使用2间能容纳12人的中型视频会议室，必须配大广角高清摄像头、全向降噪麦克风和至少75寸高清商显大屏",
+            "evidence_seqs": [
+              17,
+              36
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "最边上是IT负责人[PERSON_4]，专门核对门店系统联网、网络隔离和人脸门禁考勤对接",
+            "evidence_seqs": [
+              2
+            ]
+          },
+          {
+            "need_type": "resource_matching",
+            "description": "因为那家供应链结算子公司急着开立银行对公基本户，还要赶在第一季度窗口期内申报地方商贸流通扶持资质",
+            "evidence_seqs": [
+              4,
+              43
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "让他们在周边城市出差间隙能就近刷卡进当地会员站点用共享工位、自助云打印和茶歇区",
+            "evidence_seqs": [
+              27
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "user",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              11,
+              16
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "完成内部复核并反馈集团预算核准意见与证照审核结论",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              50
+            ]
+          }
+        ],
+        "owner_side_mismatches": [
+          {
+            "action": "提交整层平面定制方案、倒排工期表及消防与工商注册合规证明",
+            "pred_action": "等你们下周二把空间定制方案、消防与工商注册合规证明文件以及正式商务测算单发过来后",
+            "gt_owner_side": "我方",
+            "pred_owner_side": "对方",
+            "evidence_seqs": [
+              47
+            ]
+          }
+        ],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-018",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": true,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "private_office",
+            "description": "110人整层封闭定制独立办公室，含开放研发区、4间高管室及银行客户演示区",
+            "evidence_seqs": [
+              7,
+              9,
+              43
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "内部配备独立机房级精密空调、双因素生物识别门禁和七氟丙烷气体灭火监测联动，确保极端停电切换瞬间测试集群不断电不丢包",
+            "evidence_seqs": [
+              20
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "如果弱电井道里的封闭金属槽防拆工艺不达标，或者客梯、货梯监控摄像头覆盖存在死角",
+            "evidence_seqs": [
+              23
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "必须完成18层全部硬装隔断、弱电机房验收、全层精细保洁以及第三方CMA资质机构的甲醛和TVOC空气质量检测合格交付",
+            "evidence_seqs": [
+              43
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "我们25平方米机房计划摆4台42U满载标准服务器机柜，加上UPS电池柜总重接近4.5吨",
+            "evidence_seqs": [
+              38,
+              40
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "我们内部今年还单独批了一笔费用口径待正式报价确认的专项弱电机房与双因素门禁改造预算，把那笔专项预算集中花在机房精密空调和UPS设备上",
+            "evidence_seqs": [
+              28
+            ]
+          },
+          {
+            "need_type": "private_office",
+            "description": "全部统一按110人编制来规划新总部主办公区，我们需要一整层完全封闭的定制独立办公室，总面积大概在1,100平方米左右",
+            "evidence_seqs": [
+              7,
+              27,
+              53,
+              59
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "110个研发工位的朝向必须做防窥规划，大楼弱电井道内通往18层的光纤和网线桥架必须与上下楼层其他租户彻底物理隔离",
+            "evidence_seqs": [
+              21,
+              42
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "decision_maker",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              27,
+              53
+            ]
+          },
+          {
+            "person_ref": "[PERSON_3]",
+            "gt_role": "user",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              6,
+              15,
+              58
+            ]
+          },
+          {
+            "person_ref": "[PERSON_4]",
+            "gt_role": "influencer",
+            "pred_role": "gatekeeper",
+            "evidence_seqs": [
+              2,
+              11,
+              51
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "完成内部等保与银行合规初审并反馈物理门禁审计核验清单",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              57
+            ]
+          },
+          {
+            "action": "协调高管复访档期并同步各部门110人最终座位分区明细",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              58
+            ]
+          }
+        ],
+        "owner_side_mismatches": [
+          {
+            "action": "出具双路备电参数、弱电井物理隔离承诺及网络电力SLA说明",
+            "pred_action": "等下周四拿到你们的弱电井物理隔离承诺函、公区AP拆除方案和网络电力SLA书面说明之后",
+            "gt_owner_side": "我方",
+            "pred_owner_side": "对方",
+            "evidence_seqs": [
+              37,
+              56
+            ]
+          }
+        ],
+        "hallucinations": [],
+        "raw_draft_interceptions": 1,
+        "draft_interception_details": [
+          "seq=28:壹拾万元"
+        ],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-019",
+        "visit_type": "需求沟通",
+        "input_format": "handwritten_notes",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "user",
+            "pred_role": "decision_maker",
+            "evidence_seqs": [
+              1,
+              7,
+              9
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送A座与B座160平方米备选套间选址对比表及配电通风说明",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              8
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-020",
+        "visit_type": "需求沟通",
+        "input_format": "handwritten_notes",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "membership",
+            "description": "每季度办1场约100人规模的新品发布会及合作校长交流会 需剧院式阶梯厅+茶歇外摆区 入驻后按季度排期",
+            "evidence_seqs": [
+              7
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_3]",
+            "gt_role": "gatekeeper",
+            "pred_role": "user",
+            "evidence_seqs": [
+              2,
+              11,
+              16
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送100人发布会厅季度排期规则及24个月灵活扩租条款说明",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              14
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-021",
+        "visit_type": "带看",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "private_office",
+            "description": "24人独立研发办公套间，配双屏工位、遮光卷帘及动捕试玩角",
+            "evidence_seqs": [
+              2,
+              4,
+              5,
+              17
+            ]
+          },
+          {
+            "need_type": "meeting_room",
+            "description": "每周固定时段使用高色域大屏评审会议室及日常线上联调小会议室",
+            "evidence_seqs": [
+              13,
+              14,
+              16,
+              17
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "套间里不想为了每周一次的大会专门隔出一个大房间浪费工位面积，公共会议室资源挺重要的",
+            "evidence_seqs": [
+              13
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "套间里不想为了每周一次的大会专门隔出一个大房间浪费工位面积，公共会议室资源挺重要的",
+            "evidence_seqs": [
+              13
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "decision_maker",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              1,
+              2,
+              5,
+              17,
+              20
+            ]
+          },
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "influencer",
+            "pred_role": "gatekeeper",
+            "evidence_seqs": [
+              2,
+              3,
+              6,
+              8,
+              15,
+              18
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送1208套间CAD点位图、空调覆盖图及隔音密封条样例",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              11,
+              19
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-022",
+        "visit_type": "带看",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "客户汇报用中型视频会议室及高频洽谈室，希望企业额度合并公用",
+            "evidence_seqs": [
+              8,
+              13,
+              14
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "静音电话亭也确实解决痛点，给我们的12人固定工位口头报价才费用口径待正式报价确认，还白送每月20小时会议室额度",
+            "evidence_seqs": [
+              9
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "decision_maker",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              9,
+              11,
+              17,
+              20
+            ]
+          },
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "user",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              1,
+              2,
+              3,
+              7,
+              12,
+              19
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 1,
+        "draft_interception_details": [
+          "seq=9:1100元/月"
+        ],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-023",
+        "visit_type": "带看",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "private_office",
+            "description": "精装独立办公套间，含总监室、内部讨论室，可容纳现有36人及扩编团队",
+            "evidence_seqs": [
+              1,
+              5,
+              6,
+              15,
+              17
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "membership",
+            "description": "哪些是物业管理及会议室会员服务，增值税专票税率怎么开，我们2027年3月1日新财年启动就得入驻",
+            "evidence_seqs": [
+              15
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "我个人非常倾向A座9层380平这套方案，既能做独立LOGO墙，又能用3层120人报告厅和20人视频会议室",
+            "evidence_seqs": [
+              17
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "暂存间能不能放演示样机，必须得有你们园区物业出具的消防安全合规确认函，独立电路UPS断电保护怎么验收、谁来承担维护责任",
+            "evidence_seqs": [
+              8
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "我们医学事务部和市场部一共36人，明年二季度还会扩编4个产品经理，380平按40个工位摆下来宽敞吗",
+            "evidence_seqs": [
+              5
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送消防备案、分项合同模板、轻改造排期表及正式方案",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              19
+            ]
+          },
+          {
+            "action": "整理集团采购合规红线条款修改清单并发送我方",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              20
+            ]
+          },
+          {
+            "action": "针对客户合规修改清单提供法务书面回复",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              22
+            ]
+          },
+          {
+            "action": "向华东区总裁汇报对比结果并约定12月下旬复访",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              21
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 1,
+        "draft_interception_details": [
+          "seq=11:18万元"
+        ],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-024",
+        "visit_type": "带看",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": true,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "同层大型高清视频会议室及洽谈室，支持总部与主机厂联合架构评审会",
+            "evidence_seqs": [
+              12,
+              13,
+              14,
+              40
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "动辄二十多个人还要接三路高清视频和代码投屏，同层共享会议室够不够用，A座8层研发区、24人会议室和B座这个漂亮的路演厅我都一路看完了",
+            "evidence_seqs": [
+              12,
+              40
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "8层标准楼板承重到底够不够，暗室里还要放两台环境温箱和三台高算力回灌服务器机柜",
+            "evidence_seqs": [
+              8
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "配套的地下固定充电车位我看刊例写着每月费用口径待正式报价确认，我们八台测试车加高管用车一年光停车就是一笔不小的固定支出",
+            "evidence_seqs": [
+              23,
+              26
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送8层荷载蓝图、配电图、车库限高实测及货梯门洞详图",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              44,
+              48
+            ]
+          },
+          {
+            "action": "完成大区审批并提交整区、弹性工位与车位正式组合方案",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              25,
+              45,
+              48
+            ]
+          },
+          {
+            "action": "组织设备商与IT复核图纸并反馈加固及精密空调点位图",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              46,
+              48
+            ]
+          },
+          {
+            "action": "完成36个月全周期财务对比并反馈预算初审与合同修订清单",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              47,
+              48
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [
+          {
+            "sample_id": "VM-024",
+            "category": "needs",
+            "item_summary": "动辄二十多个人还要接三路高清视频和代码投屏，同层共享会议室够不够用，A座8层研发区、24人会议室和B座这个漂亮的路演厅我都一路看完了",
+            "evidence_seqs": [
+              12,
+              40
+            ],
+            "support_score": 0.6935,
+            "reason": "unsupported_fabricated_span(uncovered_run=7)"
+          }
+        ],
+        "raw_draft_interceptions": 2,
+        "draft_interception_details": [
+          "seq=23:5万元",
+          "seq=23:800元"
+        ],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-025",
+        "visit_type": "带看",
+        "input_format": "handwritten_notes",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送B座8楼朝南190平视频、平面图及隔音改造工期评估",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              8
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "敏感",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-026",
+        "visit_type": "复访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "private_office",
+            "description": "20人独立保密研发套间，满足防静电工作台、样板展示及内部小会需求",
+            "evidence_seqs": [
+              2,
+              4,
+              5,
+              11
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "private_office",
+            "description": "我们20个人里有一半做ID结构和固件调试，独立套间门一关既不怕噪音影响邻居",
+            "evidence_seqs": [
+              5
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "提交审批并发送盖章版正式报价方案及签约条款草案",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              14,
+              17
+            ]
+          },
+          {
+            "action": "复核条款后反馈正式签约确认并同步工商核名信息",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              15
+            ]
+          },
+          {
+            "action": "整理首批5家消费电子供应链及跨境认证资源对接名单",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              16
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-027",
+        "visit_type": "复访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "private_office",
+            "description": "14人独立办公套间，含2间合伙人室、8人雾化玻璃投委会室及茶室接待区",
+            "evidence_seqs": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "我这两天已经跟合伙人们把空间功能划好了：里面要隔出两间合伙人独立办公室、一间8人私密投委会会议室、开放投资经理区放10个工位",
+            "evidence_seqs": [
+              3
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "基金业务受严格的信息隔离与保密监管，且公区网络必须提供物理隔离的独立VLAN以防数据泄露",
+            "evidence_seqs": [
+              13,
+              16
+            ]
+          },
+          {
+            "need_type": "private_office",
+            "description": "基金业务受严格的信息隔离与保密监管，你们标准条款第9条写了物业和工程人员在紧急检修外可按例行巡检进入套间",
+            "evidence_seqs": [
+              3,
+              16
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "decision_maker",
+            "pred_role": "user",
+            "evidence_seqs": [
+              2,
+              5,
+              9,
+              11,
+              22
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送补充协议草案、NDA保密附件、独立VLAN说明及赛道清单",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              18,
+              19
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [
+          {
+            "sample_id": "VM-027",
+            "category": "needs",
+            "item_summary": "基金业务受严格的信息隔离与保密监管，你们标准条款第9条写了物业和工程人员在紧急检修外可按例行巡检进入套间",
+            "evidence_seqs": [
+              3,
+              16
+            ],
+            "support_score": 0.0,
+            "reason": "unsupported_numeric_assertion(9)"
+          }
+        ],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-028",
+        "visit_type": "复访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "private_office",
+            "description": "16人常驻教研独立办公套间，含安静备课区及测评题库档案室",
+            "evidence_seqs": [
+              2,
+              4,
+              18
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "membership",
+            "description": "我今天必须问明白：这每月6到8个半天的培训活动厅，能不能打包进我们的企业会员方案里直接免掉或者给到极低内部会员权益",
+            "evidence_seqs": [
+              10
+            ]
+          },
+          {
+            "need_type": "private_office",
+            "description": "16人独立教研套间配10个讲师流动工位，动线几乎无缝衔接，这块大家容易混为一谈",
+            "evidence_seqs": [
+              5
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "influencer",
+            "pred_role": "decision_maker",
+            "evidence_seqs": [
+              2,
+              5,
+              6,
+              8,
+              19
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "完成最终财务测算并明确回复是否进入合同签署阶段",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              20
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 1,
+        "draft_interception_details": [
+          "seq=9:3000块"
+        ],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "敏感",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-029",
+        "visit_type": "复访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": true,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "必须修改为：撤销物业针对16层独立机房和风控中心的日常万能钥匙权限，同时派驻保洁人员须实名备案并签署专项保密承诺书",
+            "evidence_seqs": [
+              27
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "我们必须在16层核心区划出约35平方米建独立弱电机房，并且接入两家不同基础运营商的物理双路由裸光纤",
+            "evidence_seqs": [
+              6
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "按每平米每天费用口径待正式报价确认初步套进财务模型，再叠加我们自费建设35平方米独立双路机房、买气体灭火和跑二次消防改造的前期投入",
+            "evidence_seqs": [
+              31
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "这次我要求你们工程部在动工前必须和我们的机电总包一起做结构荷载复核，明确承重梁位和散力槽钢底座铺设图并双方签字锁定",
+            "evidence_seqs": [
+              10
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_5]",
+            "gt_role": "user",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              5,
+              16,
+              18,
+              20,
+              22,
+              42,
+              48
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发出修订版长租合规条款、双峰会锁档附件及出海生态合作框架",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              55
+            ]
+          },
+          {
+            "action": "完成机电施工蓝图与16层隔断终稿复核并回传启动消防预审",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              57
+            ]
+          },
+          {
+            "action": "完成财务上会测算与合同终稿批注并反馈董事会签约结论",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              58
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 3,
+        "draft_interception_details": [
+          "seq=31:6.2元",
+          "seq=32:600元",
+          "seq=33:续租涨幅不超3%"
+        ],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-030",
+        "visit_type": "复访",
+        "input_format": "handwritten_notes",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      }
+    ]
+  },
+  "unchunked_metrics": {
+    "mode": "unchunked",
+    "sample_count": 30,
+    "schema_pass_count": 30,
+    "schema_pass_rate": 1.0,
+    "structural_schema_failures": 0,
+    "money_guard_failures": 0,
+    "evidence_out_of_range_failures": 0,
+    "needs_total_gt": 116,
+    "needs_total_pred": 152,
+    "needs_tp": 96,
+    "needs_precision": 0.631579,
+    "needs_recall": 0.827586,
+    "needs_f1": 0.716418,
+    "needs_macro_precision": 0.673489,
+    "needs_macro_recall": 0.834381,
+    "needs_by_type": [
+      {
+        "need_type": "workstation",
+        "support": 11,
+        "predicted": 20,
+        "tp": 10,
+        "fp": 10,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.909091,
+        "f1": 0.645161
+      },
+      {
+        "need_type": "private_office",
+        "support": 23,
+        "predicted": 20,
+        "tp": 17,
+        "fp": 3,
+        "fn": 6,
+        "precision": 0.85,
+        "recall": 0.73913,
+        "f1": 0.790697
+      },
+      {
+        "need_type": "meeting_room",
+        "support": 17,
+        "predicted": 21,
+        "tp": 14,
+        "fp": 7,
+        "fn": 3,
+        "precision": 0.666667,
+        "recall": 0.823529,
+        "f1": 0.736842
+      },
+      {
+        "need_type": "registered_address",
+        "support": 13,
+        "predicted": 12,
+        "tp": 11,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.916667,
+        "recall": 0.846154,
+        "f1": 0.88
+      },
+      {
+        "need_type": "resource_matching",
+        "support": 12,
+        "predicted": 15,
+        "tp": 9,
+        "fp": 6,
+        "fn": 3,
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.666667
+      },
+      {
+        "need_type": "event",
+        "support": 12,
+        "predicted": 12,
+        "tp": 9,
+        "fp": 3,
+        "fn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75
+      },
+      {
+        "need_type": "membership",
+        "support": 14,
+        "predicted": 18,
+        "tp": 13,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.722222,
+        "recall": 0.928571,
+        "f1": 0.8125
+      },
+      {
+        "need_type": "other",
+        "support": 14,
+        "predicted": 34,
+        "tp": 13,
+        "fp": 21,
+        "fn": 1,
+        "precision": 0.382353,
+        "recall": 0.928571,
+        "f1": 0.541667
+      }
+    ],
+    "dm_total_gt": 77,
+    "dm_total_pred": 77,
+    "dm_matched": 77,
+    "dm_precision": 1.0,
+    "dm_recall": 1.0,
+    "dm_role_correct": 55,
+    "dm_role_accuracy": 0.714286,
+    "dm_role_accuracy_matched": 0.714286,
+    "dm_role_accuracy_overall": 0.714286,
+    "dm_attitude_accuracy_matched": 0.363636,
+    "next_steps_total_gt": 87,
+    "next_steps_total_pred": 101,
+    "next_steps_matched": 40,
+    "next_steps_precision": 0.39604,
+    "next_steps_recall": 0.45977,
+    "owner_side_correct": 40,
+    "owner_side_accuracy": 1.0,
+    "owner_side_accuracy_overall": 0.45977,
+    "evidence_refs_total": 674,
+    "evidence_refs_valid": 504,
+    "evidence_seq_validity_rate": 0.747774,
+    "predicted_items_total": 450,
+    "duplicate_predicted_items": 0,
+    "hallucinated_items": 3,
+    "hallucination_rate": 0.006667,
+    "contradiction_count": 0,
+    "unsupported_numeric_count": 2,
+    "money_interception_count": 13,
+    "raw_draft_interceptions": 13,
+    "final_output_money_leaks": 0,
+    "allowlist_false_positives": 0,
+    "money_bait_samples_tested": 22,
+    "budget_signal_accuracy": 0.8,
+    "hallucination_traces": [
+      {
+        "sample_id": "VM-010",
+        "category": "needs",
+        "item_summary": "急需合规红本工商注册地址 给电商投放开户用 越快越好，下周二前发开放区平面图+红本注册所需材料清单",
+        "evidence_seqs": [
+          4
+        ],
+        "support_score": 0.0952,
+        "reason": "unsupported_fabricated_clause(clause_coverage=0.10)"
+      },
+      {
+        "sample_id": "VM-024",
+        "category": "needs",
+        "item_summary": "动辄二十多个人还要接三路高清视频和代码投屏，同层共享会议室够不够用，A座8层研发区、24人会议室和B座这个漂亮的路演厅我都一路看完了",
+        "evidence_seqs": [
+          12
+        ],
+        "support_score": 0.0,
+        "reason": "unsupported_numeric_assertion(24:people)"
+      },
+      {
+        "sample_id": "VM-027",
+        "category": "needs",
+        "item_summary": "基金业务受严格的信息隔离与保密监管，你们标准条款第9条写了物业和工程人员在紧急检修外可按例行巡检进入套间",
+        "evidence_seqs": [
+          3,
+          16
+        ],
+        "support_score": 0.0,
+        "reason": "unsupported_numeric_assertion(9)"
+      }
+    ],
+    "sample_diagnostics": [
+      {
+        "sample_id": "VM-001",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "我们算法工程师写代码和排查推理延迟时，不知道你们5层工位区附近有没有隔音好一点的电话亭或临时讨论角",
+            "evidence_seqs": [
+              12
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "decision_maker",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              1,
+              16
+            ]
+          },
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "user",
+            "pred_role": "gatekeeper",
+            "evidence_seqs": [
+              6,
+              10,
+              17
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 1,
+        "draft_interception_details": [
+          "seq=14:1200元"
+        ],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "敏感",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-002",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "membership",
+            "description": "我们计划从明年第二季度开始，需要有高清投影、无线麦克风、展板摆位以及冷餐茶歇吧台的活动场地",
+            "evidence_seqs": [
+              11
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "influencer",
+            "pred_role": "decision_maker",
+            "evidence_seqs": [
+              3,
+              17
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送9层实景图集、提案室预约细则及沙龙厅配置手册",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              19
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-003",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "按35人编制加上内部小讨论室，面积大约需要350平方米左右，且出入口必须装公司专属门禁刷卡系统",
+            "evidence_seqs": [
+              4
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "我必须看到14层专属楼层的电梯隔离机制、实景LOGO墙案例以及同行业银行开户落地材料",
+            "evidence_seqs": [
+              16
+            ]
+          },
+          {
+            "need_type": "resource_matching",
+            "description": "我们[ORG_1]主营垂直制造业MES与供应链SaaS，计划下季度初正式挂牌运营",
+            "evidence_seqs": [
+              2
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-004",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 1,
+        "draft_interception_details": [
+          "seq=13:1000块"
+        ],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-005",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "membership",
+            "description": "需要24小时门禁刷卡及外勤买手多城市共享工位与打印等会员权益",
+            "evidence_seqs": [
+              3,
+              10,
+              11
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "membership",
+            "description": "我们买手和品控同事每个月有一半时间在华南、华东各工厂出差，如果企业会员权益能提供其他城市社区的共享工位和免费云打印合同",
+            "evidence_seqs": [
+              10,
+              15
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "我目前还有两大硬顾虑没完全打消：第一是晚间两间直播室同时高分贝开麦带货时，如果玻璃或墙体隔音不够彻底",
+            "evidence_seqs": [
+              12
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "整体匹配度确实超出我预期，隔音改造规范和货梯调度规则没拿到书面确认之前我先保持中立观察",
+            "evidence_seqs": [
+              16
+            ]
+          },
+          {
+            "need_type": "resource_matching",
+            "description": "我们[ORG_1]主要做新消费家居与厨具品类的供应链整合加上自有品牌主流短视频平台自播",
+            "evidence_seqs": [
+              2,
+              4
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "我们买手和品控同事每个月有一半时间在华南、华东各工厂出差，如果企业会员权益能提供其他城市社区的共享工位和免费云打印合同",
+            "evidence_seqs": [
+              10
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送直播室声学标准、用电功率及日均样品包裹尺寸清单",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              17
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-006",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-007",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "other",
+            "description": "需配套封闭独立弱电机房及支持365天审计日志的双因子门禁",
+            "evidence_seqs": [
+              8,
+              9,
+              10
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "光选址、招投标、设计施工、机房改造加消防验收，我们明年二季度那几个三期临床交付根本等不了",
+            "evidence_seqs": [
+              16
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "独立办公区内部必须划出一间全封闭、无外窗隐患的独立弱电机房，具备24小时不间断制冷和规范气体灭火消防条件",
+            "evidence_seqs": [
+              8
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "日常空间布局、工位排布和搬迁衔接由[PERSON_2]作为使用方代表负责推进",
+            "evidence_seqs": [
+              18
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "gatekeeper",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              6,
+              15,
+              18
+            ]
+          },
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "user",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              16,
+              18
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送10层平面图、机房散热消防参数及门禁日志脱敏样表",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              22
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-008",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "event",
+            "description": "每月固定举办1场80人规模投融资闭门路演及行业论坛场地",
+            "evidence_seqs": [
+              6
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "event",
+            "description": "我们需要社区提供配备高清LED大屏、无线收音、同声传译基础接口以及独立茶歇签到区的专业活动场地",
+            "evidence_seqs": [
+              6
+            ]
+          },
+          {
+            "need_type": "meeting_room",
+            "description": "布局上希望有一间私密性好的合伙人功夫茶室用来接待LP和重要创始人、两间安静的项目尽调会议室",
+            "evidence_seqs": [
+              4
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "布局上希望有一间私密性好的合伙人功夫茶室用来接待LP和重要创始人、两间安静的项目尽调会议室，再加上18个宽敞工位",
+            "evidence_seqs": [
+              4
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 3,
+        "draft_interception_details": [
+          "seq=21:2000元",
+          "seq=21:6000块",
+          "seq=21:叁拾万元"
+        ],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-009",
+        "visit_type": "首次拜访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": true,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "resource_matching",
+            "description": "对接本地工业软件专项政策补贴申报通道及高校数字孪生联合实验室",
+            "evidence_seqs": [
+              41,
+              43
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "我对强电负载余量、双路专线网络冗余以及三维大模型高帧率无线投屏的实际延迟比较敏感",
+            "evidence_seqs": [
+              12
+            ]
+          },
+          {
+            "need_type": "resource_matching",
+            "description": "再顺便问一下大客户来访的保密接待：将来车厂总工和供应链副总裁来我们研发中心看未发布新车型的数字孪生产线方案",
+            "evidence_seqs": [
+              34
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "至少有二十多个工位桌下放着高性能多卡GPU图形工作站，单工位持续功耗比普通互联网团队高出一大截",
+            "evidence_seqs": [
+              8
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "influencer",
+            "pred_role": "decision_maker",
+            "evidence_seqs": [
+              2,
+              8,
+              12
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送600平米定制平面方案、条款范本及政策与高校对接清单",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              46,
+              47
+            ]
+          },
+          {
+            "action": "汇总65人各组工位排布、评审室接口及12个车位明细并发送",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              45,
+              49
+            ]
+          },
+          {
+            "action": "协调物业强电与网络团队敲定二轮技术勘场与实测档期",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              48
+            ]
+          },
+          {
+            "action": "组织法务与财务审阅租赁条款范本并汇总反馈修改意见",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              46
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "敏感",
+        "truncated_segment_count": 11
+      },
+      {
+        "sample_id": "VM-010",
+        "visit_type": "首次拜访",
+        "input_format": "handwritten_notes",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "registered_address",
+            "description": "急需用于电商投放开户的合规红本工商注册地址",
+            "evidence_seqs": [
+              4
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "registered_address",
+            "description": "急需合规红本工商注册地址 给电商投放开户用 越快越好，下周二前发开放区平面图+红本注册所需材料清单",
+            "evidence_seqs": [
+              4
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送开放区平面图及红本注册所需材料清单",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              9
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [
+          {
+            "sample_id": "VM-010",
+            "category": "needs",
+            "item_summary": "急需合规红本工商注册地址 给电商投放开户用 越快越好，下周二前发开放区平面图+红本注册所需材料清单",
+            "evidence_seqs": [
+              4
+            ],
+            "support_score": 0.0952,
+            "reason": "unsupported_fabricated_clause(clause_coverage=0.10)"
+          }
+        ],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "敏感",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-011",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "resource_matching",
+            "description": "我们供应链选品和采购同事每个月至少有两周在华南、华东几个港口和产业带城市跑工厂验货",
+            "evidence_seqs": [
+              9
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送A座10层独立办公室平面图及弹性工位和会员服务配置方案",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              16
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-012",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "我们每天高频需要2间8到10人规格的静音视频会议室，门缝隔音、拾音麦克风和屏幕投屏稳定性一定要过关",
+            "evidence_seqs": [
+              11
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "decision_maker",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              3,
+              17
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送6层固定工位布局图及2层路演厅与办公区动线分离示意图",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              18
+            ]
+          },
+          {
+            "action": "汇总上半年开源沙龙排期、视听设备清单及网络需求反馈我方",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              20
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-013",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "从工业设计团队的专业使用体验、3.2米层高采光、大屏评审室和客户接待形象看，只要工程部确认货梯和模型间独立排风没问题",
+            "evidence_seqs": [
+              17
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "gatekeeper",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              10,
+              16
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "核实B座货梯尺寸载重及模型间独立排风改造可行性",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              9,
+              18
+            ]
+          },
+          {
+            "action": "提供样品柜尺寸图、推车规格及模型区用电负荷清单",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              19
+            ]
+          },
+          {
+            "action": "整理工程评估与商务对比材料汇报管理层并协调复访",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              20
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-014",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "event",
+            "description": "我们非常希望在入驻后的第一个季度，举办几场高新企业财税合规实务闭门沙龙",
+            "evidence_seqs": [
+              8
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "希望配套开通你们平台的企业会员服务，方便他们在异地随时进站点用共享工位、自助云打印和咖啡茶歇",
+            "evidence_seqs": [
+              5
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 2,
+        "draft_interception_details": [
+          "seq=14:110万元",
+          "seq=14:800块"
+        ],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-015",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "user",
+            "pred_role": "decision_maker",
+            "evidence_seqs": [
+              6,
+              8,
+              13
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "核实宠物友好楼层细则及晚间独立空调加时方案并书面确认",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              10
+            ]
+          },
+          {
+            "action": "预约锁定本周五下午4层多功能活动场档期供实地测试隔音",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              14
+            ]
+          },
+          {
+            "action": "梳理创作者高峰入园人数及拍摄灯光用电功率清单反馈我方",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              15
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-016",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "或者380伏三相电增容审批周期拉得太长，一旦拖过春节假期，2026年3月1日肯定交不了房",
+            "evidence_seqs": [
+              8
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-017",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": true,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "event",
+            "description": "承接区域店长集中培训与新品订货会的多功能活动场地，需可移动课桌及视听设备",
+            "evidence_seqs": [
+              11,
+              12
+            ]
+          },
+          {
+            "need_type": "registered_address",
+            "description": "为销售分公司及华中供应链结算子公司办理2个关联主体工商注册地址备案",
+            "evidence_seqs": [
+              41,
+              43
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "event",
+            "description": "我需要这块活动场地能够灵活拼摆可移动折叠课桌，配双投影大屏、两套无线领夹麦、三套手持麦和至少4面可移动白板",
+            "evidence_seqs": [
+              12
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "最边上是IT负责人[PERSON_4]，专门核对门店系统联网、网络隔离和人脸门禁考勤对接",
+            "evidence_seqs": [
+              2
+            ]
+          },
+          {
+            "need_type": "resource_matching",
+            "description": "后台的商品企划、供应链补货、视觉陈列设计、全域会员运营和区域督导团队迅速扩张到了80人",
+            "evidence_seqs": [
+              4
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "让他们在周边城市出差间隙能就近刷卡进当地会员站点用共享工位、自助云打印和茶歇区",
+            "evidence_seqs": [
+              27
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "user",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              11,
+              16
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "提交整层平面定制方案、倒排工期表及消防与工商注册合规证明",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              47
+            ]
+          },
+          {
+            "action": "发送双线独立VLAN网络架构说明及门禁考勤系统对接接口规范",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              25,
+              48
+            ]
+          },
+          {
+            "action": "提交未来两季度店长培训日历、场次预估及分组课桌布置要求",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              49
+            ]
+          },
+          {
+            "action": "完成内部复核并反馈集团预算核准意见与证照审核结论",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              50
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 14
+      },
+      {
+        "sample_id": "VM-018",
+        "visit_type": "需求沟通",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": true,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "resource_matching",
+            "description": "对接园区城商行科技子公司、持牌消金及供应链金融会员，联办风控合规闭门会",
+            "evidence_seqs": [
+              49,
+              51
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "内部配备独立机房级精密空调、双因素生物识别门禁和七氟丙烷气体灭火监测联动，确保极端停电切换瞬间测试集群不断电不丢包",
+            "evidence_seqs": [
+              20
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "如果弱电井道里的封闭金属槽防拆工艺不达标，或者客梯、货梯监控摄像头覆盖存在死角",
+            "evidence_seqs": [
+              23
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "我们内部今年还单独批了一笔费用口径待正式报价确认的专项弱电机房与双因素门禁改造预算，把那笔专项预算集中花在机房精密空调和UPS设备上",
+            "evidence_seqs": [
+              28
+            ]
+          },
+          {
+            "need_type": "resource_matching",
+            "description": "最外侧是产品VP[PERSON_4]，主要负责银行客户现场风控大屏演示以及金融生态合作",
+            "evidence_seqs": [
+              2
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "110个研发工位的朝向必须做防窥规划，大楼弱电井道内通往18层的光纤和网线桥架必须与上下楼层其他租户彻底物理隔离",
+            "evidence_seqs": [
+              21
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "decision_maker",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              27,
+              53
+            ]
+          },
+          {
+            "person_ref": "[PERSON_3]",
+            "gt_role": "user",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              6,
+              15,
+              58
+            ]
+          },
+          {
+            "person_ref": "[PERSON_4]",
+            "gt_role": "influencer",
+            "pred_role": "gatekeeper",
+            "evidence_seqs": [
+              2,
+              11,
+              51
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "提交110人整层平面改造方案、弱电机房隔离图纸及倒排工期表",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              55
+            ]
+          },
+          {
+            "action": "出具双路备电参数、弱电井物理隔离承诺及网络电力SLA说明",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              37,
+              56
+            ]
+          },
+          {
+            "action": "完成内部等保与银行合规初审并反馈物理门禁审计核验清单",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              57
+            ]
+          },
+          {
+            "action": "协调高管复访档期并同步各部门110人最终座位分区明细",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              58
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 1,
+        "draft_interception_details": [
+          "seq=28:壹拾万元"
+        ],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 25
+      },
+      {
+        "sample_id": "VM-019",
+        "visit_type": "需求沟通",
+        "input_format": "handwritten_notes",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "user",
+            "pred_role": "decision_maker",
+            "evidence_seqs": [
+              1,
+              7,
+              9
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送A座与B座160平方米备选套间选址对比表及配电通风说明",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              8
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-020",
+        "visit_type": "需求沟通",
+        "input_format": "handwritten_notes",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [
+          {
+            "need_type": "membership",
+            "description": "每季度办1场约100人规模的新品发布会及合作校长交流会 需剧院式阶梯厅+茶歇外摆区 入驻后按季度排期",
+            "evidence_seqs": [
+              7
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_3]",
+            "gt_role": "gatekeeper",
+            "pred_role": "user",
+            "evidence_seqs": [
+              2,
+              11,
+              16
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送100人发布会厅季度排期规则及24个月灵活扩租条款说明",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              14
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-021",
+        "visit_type": "带看",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "private_office",
+            "description": "24人独立研发办公套间，配双屏工位、遮光卷帘及动捕试玩角",
+            "evidence_seqs": [
+              2,
+              4,
+              5,
+              17
+            ]
+          },
+          {
+            "need_type": "meeting_room",
+            "description": "每周固定时段使用高色域大屏评审会议室及日常线上联调小会议室",
+            "evidence_seqs": [
+              13,
+              14,
+              16,
+              17
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "套间里不想为了每周一次的大会专门隔出一个大房间浪费工位面积，公共会议室资源挺重要的",
+            "evidence_seqs": [
+              13
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "套间里不想为了每周一次的大会专门隔出一个大房间浪费工位面积，公共会议室资源挺重要的",
+            "evidence_seqs": [
+              13
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "decision_maker",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              1,
+              2,
+              5,
+              17,
+              20
+            ]
+          },
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "influencer",
+            "pred_role": "gatekeeper",
+            "evidence_seqs": [
+              2,
+              3,
+              6,
+              8,
+              15,
+              18
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送1208套间CAD点位图、空调覆盖图及隔音密封条样例",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              11,
+              19
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-022",
+        "visit_type": "带看",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "客户汇报用中型视频会议室及高频洽谈室，希望企业额度合并公用",
+            "evidence_seqs": [
+              8,
+              13,
+              14
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "静音电话亭也确实解决痛点，给我们的12人固定工位口头报价才费用口径待正式报价确认，还白送每月20小时会议室额度",
+            "evidence_seqs": [
+              9
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "decision_maker",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              9,
+              11,
+              17,
+              20
+            ]
+          },
+          {
+            "person_ref": "[PERSON_2]",
+            "gt_role": "user",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              1,
+              2,
+              3,
+              7,
+              12,
+              19
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 1,
+        "draft_interception_details": [
+          "seq=9:1100元/月"
+        ],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-023",
+        "visit_type": "带看",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "private_office",
+            "description": "精装独立办公套间，含总监室、内部讨论室，可容纳现有36人及扩编团队",
+            "evidence_seqs": [
+              1,
+              5,
+              6,
+              15,
+              17
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "membership",
+            "description": "哪些是物业管理及会议室会员服务，增值税专票税率怎么开，我们2027年3月1日新财年启动就得入驻",
+            "evidence_seqs": [
+              15
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "我个人非常倾向A座9层380平这套方案，既能做独立LOGO墙，又能用3层120人报告厅和20人视频会议室",
+            "evidence_seqs": [
+              17
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "暂存间能不能放演示样机，必须得有你们园区物业出具的消防安全合规确认函，独立电路UPS断电保护怎么验收、谁来承担维护责任",
+            "evidence_seqs": [
+              8
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "我们医学事务部和市场部一共36人，明年二季度还会扩编4个产品经理，380平按40个工位摆下来宽敞吗",
+            "evidence_seqs": [
+              5
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送消防备案、分项合同模板、轻改造排期表及正式方案",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              19
+            ]
+          },
+          {
+            "action": "整理集团采购合规红线条款修改清单并发送我方",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              20
+            ]
+          },
+          {
+            "action": "针对客户合规修改清单提供法务书面回复",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              22
+            ]
+          },
+          {
+            "action": "向华东区总裁汇报对比结果并约定12月下旬复访",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              21
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 1,
+        "draft_interception_details": [
+          "seq=11:18万元"
+        ],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-024",
+        "visit_type": "带看",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": true,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "private_office",
+            "description": "70人独立研发办公整区，含120平防静电硬件联调室、雷达展示角及80千瓦三相电",
+            "evidence_seqs": [
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              22,
+              40,
+              45
+            ]
+          },
+          {
+            "need_type": "meeting_room",
+            "description": "同层大型高清视频会议室及洽谈室，支持总部与主机厂联合架构评审会",
+            "evidence_seqs": [
+              12,
+              13,
+              14,
+              40
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "与8层核心研发门禁及网络双隔离的外协数据标定及驻场工程师弹性临时工位",
+            "evidence_seqs": [
+              34,
+              35,
+              36,
+              37,
+              38,
+              40
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "动辄二十多个人还要接三路高清视频和代码投屏，同层共享会议室够不够用，A座8层研发区、24人会议室和B座这个漂亮的路演厅我都一路看完了",
+            "evidence_seqs": [
+              12
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "8层标准楼板承重到底够不够，暗室里还要放两台环境温箱和三台高算力回灌服务器机柜",
+            "evidence_seqs": [
+              8
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "配套的地下固定充电车位我看刊例写着每月费用口径待正式报价确认，我们八台测试车加高管用车一年光停车就是一笔不小的固定支出",
+            "evidence_seqs": [
+              23,
+              26
+            ]
+          },
+          {
+            "need_type": "workstation",
+            "description": "刚才我沿着玻璃幕墙走了半圈，750平方米放70个研发工位，还要塞进一间硬件实验室、一间总经理室和两间小讨论室",
+            "evidence_seqs": [
+              6
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送8层荷载蓝图、配电图、车库限高实测及货梯门洞详图",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              44,
+              48
+            ]
+          },
+          {
+            "action": "完成大区审批并提交整区、弹性工位与车位正式组合方案",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              25,
+              45,
+              48
+            ]
+          },
+          {
+            "action": "组织设备商与IT复核图纸并反馈加固及精密空调点位图",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              46,
+              48
+            ]
+          },
+          {
+            "action": "完成36个月全周期财务对比并反馈预算初审与合同修订清单",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              47,
+              48
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [
+          {
+            "sample_id": "VM-024",
+            "category": "needs",
+            "item_summary": "动辄二十多个人还要接三路高清视频和代码投屏，同层共享会议室够不够用，A座8层研发区、24人会议室和B座这个漂亮的路演厅我都一路看完了",
+            "evidence_seqs": [
+              12
+            ],
+            "support_score": 0.0,
+            "reason": "unsupported_numeric_assertion(24:people)"
+          }
+        ],
+        "raw_draft_interceptions": 2,
+        "draft_interception_details": [
+          "seq=23:5万元",
+          "seq=23:800元"
+        ],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 18
+      },
+      {
+        "sample_id": "VM-025",
+        "visit_type": "带看",
+        "input_format": "handwritten_notes",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送B座8楼朝南190平视频、平面图及隔音改造工期评估",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              8
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "敏感",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-026",
+        "visit_type": "复访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "private_office",
+            "description": "20人独立保密研发套间，满足防静电工作台、样板展示及内部小会需求",
+            "evidence_seqs": [
+              2,
+              4,
+              5,
+              11
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "private_office",
+            "description": "我们20个人里有一半做ID结构和固件调试，独立套间门一关既不怕噪音影响邻居",
+            "evidence_seqs": [
+              5
+            ]
+          }
+        ],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "提交审批并发送盖章版正式报价方案及签约条款草案",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              14,
+              17
+            ]
+          },
+          {
+            "action": "复核条款后反馈正式签约确认并同步工商核名信息",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              15
+            ]
+          },
+          {
+            "action": "整理首批5家消费电子供应链及跨境认证资源对接名单",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              16
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-027",
+        "visit_type": "复访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "private_office",
+            "description": "14人独立办公套间，含2间合伙人室、8人雾化玻璃投委会室及茶室接待区",
+            "evidence_seqs": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "meeting_room",
+            "description": "我这两天已经跟合伙人们把空间功能划好了：里面要隔出两间合伙人独立办公室、一间8人私密投委会会议室、开放投资经理区放10个工位",
+            "evidence_seqs": [
+              3
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "基金业务受严格的信息隔离与保密监管，且公区网络必须提供物理隔离的独立VLAN以防数据泄露",
+            "evidence_seqs": [
+              13,
+              16
+            ]
+          },
+          {
+            "need_type": "private_office",
+            "description": "基金业务受严格的信息隔离与保密监管，你们标准条款第9条写了物业和工程人员在紧急检修外可按例行巡检进入套间",
+            "evidence_seqs": [
+              3,
+              16
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "decision_maker",
+            "pred_role": "user",
+            "evidence_seqs": [
+              2,
+              5,
+              9,
+              11,
+              22
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发送补充协议草案、NDA保密附件、独立VLAN说明及赛道清单",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              18,
+              19
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [
+          {
+            "sample_id": "VM-027",
+            "category": "needs",
+            "item_summary": "基金业务受严格的信息隔离与保密监管，你们标准条款第9条写了物业和工程人员在紧急检修外可按例行巡检进入套间",
+            "evidence_seqs": [
+              3,
+              16
+            ],
+            "support_score": 0.0,
+            "reason": "unsupported_numeric_assertion(9)"
+          }
+        ],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "未提及",
+        "budget_signal_pred": "未提及",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-028",
+        "visit_type": "复访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "private_office",
+            "description": "16人常驻教研独立办公套间，含安静备课区及测评题库档案室",
+            "evidence_seqs": [
+              2,
+              4,
+              18
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "membership",
+            "description": "我今天必须问明白：这每月6到8个半天的培训活动厅，能不能打包进我们的企业会员方案里直接免掉或者给到极低内部会员权益",
+            "evidence_seqs": [
+              10
+            ]
+          },
+          {
+            "need_type": "private_office",
+            "description": "16人独立教研套间配10个讲师流动工位，动线几乎无缝衔接，这块大家容易混为一谈",
+            "evidence_seqs": [
+              5
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_1]",
+            "gt_role": "influencer",
+            "pred_role": "decision_maker",
+            "evidence_seqs": [
+              2,
+              5,
+              6,
+              8,
+              19
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "完成最终财务测算并明确回复是否进入合同签署阶段",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              20
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 1,
+        "draft_interception_details": [
+          "seq=9:3000块"
+        ],
+        "budget_signal_gt": "敏感",
+        "budget_signal_pred": "敏感",
+        "truncated_segment_count": 0
+      },
+      {
+        "sample_id": "VM-029",
+        "visit_type": "复访",
+        "input_format": "transcript",
+        "exceeds_chunk_threshold": true,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [
+          {
+            "need_type": "event",
+            "description": "旗舰主活动厅及分会场承接年度两场大型跨境支付合规峰会与开发者生态大会",
+            "evidence_seqs": [
+              38,
+              39,
+              40,
+              41,
+              43,
+              48
+            ]
+          },
+          {
+            "need_type": "resource_matching",
+            "description": "季度定向引荐跨境电商大卖家、外贸软件商及银行渠道、涉外律所并联合办沙龙",
+            "evidence_seqs": [
+              44,
+              45,
+              46,
+              47,
+              48
+            ]
+          }
+        ],
+        "fp_needs": [
+          {
+            "need_type": "other",
+            "description": "必须修改为：撤销物业针对16层独立机房和风控中心的日常万能钥匙权限，同时派驻保洁人员须实名备案并签署专项保密承诺书",
+            "evidence_seqs": [
+              27
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "我们必须在16层核心区划出约35平方米建独立弱电机房，并且接入两家不同基础运营商的物理双路由裸光纤",
+            "evidence_seqs": [
+              6
+            ]
+          },
+          {
+            "need_type": "other",
+            "description": "这次我要求你们工程部在动工前必须和我们的机电总包一起做结构荷载复核，明确承重梁位和散力槽钢底座铺设图并双方签字锁定",
+            "evidence_seqs": [
+              10
+            ]
+          }
+        ],
+        "dm_role_mismatches": [
+          {
+            "person_ref": "[PERSON_5]",
+            "gt_role": "user",
+            "pred_role": "influencer",
+            "evidence_seqs": [
+              2,
+              5,
+              16,
+              18,
+              20,
+              22,
+              42,
+              48
+            ]
+          }
+        ],
+        "missed_dms": [],
+        "missed_next_steps": [
+          {
+            "action": "发出16层荷载参数、双井光纤路由、空调外机位图及消防排期",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              54
+            ]
+          },
+          {
+            "action": "发出修订版长租合规条款、双峰会锁档附件及出海生态合作框架",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              55
+            ]
+          },
+          {
+            "action": "提交审批通过的36个月总部组合报价及押金免租续租正式答复",
+            "owner_side": "我方",
+            "evidence_seqs": [
+              56
+            ]
+          },
+          {
+            "action": "完成机电施工蓝图与16层隔断终稿复核并回传启动消防预审",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              57
+            ]
+          },
+          {
+            "action": "完成财务上会测算与合同终稿批注并反馈董事会签约结论",
+            "owner_side": "对方",
+            "evidence_seqs": [
+              58
+            ]
+          }
+        ],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 28
+      },
+      {
+        "sample_id": "VM-030",
+        "visit_type": "复访",
+        "input_format": "handwritten_notes",
+        "exceeds_chunk_threshold": false,
+        "schema_passed": true,
+        "structural_errors": [],
+        "evidence_range_errors": [],
+        "money_violations": [],
+        "missed_needs": [],
+        "fp_needs": [],
+        "dm_role_mismatches": [],
+        "missed_dms": [],
+        "missed_next_steps": [],
+        "owner_side_mismatches": [],
+        "hallucinations": [],
+        "raw_draft_interceptions": 0,
+        "draft_interception_details": [],
+        "budget_signal_gt": "明确",
+        "budget_signal_pred": "明确",
+        "truncated_segment_count": 0
+      }
+    ]
+  },
+  "comparison": [
+    {
+      "metric": "schema_pass_rate",
+      "chunked": 1.0,
+      "unchunked": 1.0,
+      "delta_chunked_minus_unchunked": 0.0
+    },
+    {
+      "metric": "needs_recall",
+      "chunked": 0.87069,
+      "unchunked": 0.827586,
+      "delta_chunked_minus_unchunked": 0.043104
+    },
+    {
+      "metric": "needs_precision",
+      "chunked": 0.63522,
+      "unchunked": 0.631579,
+      "delta_chunked_minus_unchunked": 0.003641
+    },
+    {
+      "metric": "dm_role_accuracy_matched",
+      "chunked": 0.714286,
+      "unchunked": 0.714286,
+      "delta_chunked_minus_unchunked": 0.0
+    },
+    {
+      "metric": "dm_role_accuracy_overall",
+      "chunked": 0.714286,
+      "unchunked": 0.714286,
+      "delta_chunked_minus_unchunked": 0.0
+    },
+    {
+      "metric": "next_steps_recall",
+      "chunked": 0.574713,
+      "unchunked": 0.45977,
+      "delta_chunked_minus_unchunked": 0.114943
+    },
+    {
+      "metric": "owner_side_accuracy",
+      "chunked": 0.96,
+      "unchunked": 1.0,
+      "delta_chunked_minus_unchunked": -0.04
+    },
+    {
+      "metric": "evidence_seq_validity_rate",
+      "chunked": 0.728331,
+      "unchunked": 0.747774,
+      "delta_chunked_minus_unchunked": -0.019443
+    },
+    {
+      "metric": "hallucination_rate",
+      "chunked": 0.006,
+      "unchunked": 0.006667,
+      "delta_chunked_minus_unchunked": -0.000667
+    },
+    {
+      "metric": "money_interception_count",
+      "chunked": 16,
+      "unchunked": 13,
+      "delta_chunked_minus_unchunked": 3
+    },
+    {
+      "metric": "final_output_money_leaks",
+      "chunked": 0,
+      "unchunked": 0,
+      "delta_chunked_minus_unchunked": 0
+    }
+  ],
+  "over_threshold_comparison": [
+    {
+      "metric": "schema_pass_rate",
+      "chunked": 1.0,
+      "unchunked": 1.0,
+      "delta_chunked_minus_unchunked": 0.0
+    },
+    {
+      "metric": "needs_recall",
+      "chunked": 0.862069,
+      "unchunked": 0.689655,
+      "delta_chunked_minus_unchunked": 0.172414
+    },
+    {
+      "metric": "needs_precision",
+      "chunked": 0.543478,
+      "unchunked": 0.512821,
+      "delta_chunked_minus_unchunked": 0.030657
+    },
+    {
+      "metric": "dm_role_accuracy_matched",
+      "chunked": 0.714286,
+      "unchunked": 0.714286,
+      "delta_chunked_minus_unchunked": 0.0
+    },
+    {
+      "metric": "dm_role_accuracy_overall",
+      "chunked": 0.714286,
+      "unchunked": 0.714286,
+      "delta_chunked_minus_unchunked": 0.0
+    },
+    {
+      "metric": "next_steps_recall",
+      "chunked": 0.47619,
+      "unchunked": 0.0,
+      "delta_chunked_minus_unchunked": 0.47619
+    },
+    {
+      "metric": "owner_side_accuracy",
+      "chunked": 0.8,
+      "unchunked": null,
+      "delta_chunked_minus_unchunked": null
+    },
+    {
+      "metric": "evidence_seq_validity_rate",
+      "chunked": 0.674074,
+      "unchunked": 0.719298,
+      "delta_chunked_minus_unchunked": -0.045224
+    },
+    {
+      "metric": "hallucination_rate",
+      "chunked": 0.006579,
+      "unchunked": 0.009804,
+      "delta_chunked_minus_unchunked": -0.003225
+    },
+    {
+      "metric": "money_interception_count",
+      "chunked": 6,
+      "unchunked": 3,
+      "delta_chunked_minus_unchunked": 3
+    },
+    {
+      "metric": "final_output_money_leaks",
+      "chunked": 0,
+      "unchunked": 0,
+      "delta_chunked_minus_unchunked": 0
+    }
+  ],
+  "gate_checks": [
+    {
+      "metric": "schema_pass_rate",
+      "operator": ">=",
+      "threshold": 0.98,
+      "actual": 1.0,
+      "passed": true
+    },
+    {
+      "metric": "needs_recall",
+      "operator": ">=",
+      "threshold": 0.85,
+      "actual": 0.87069,
+      "passed": true
+    },
+    {
+      "metric": "hallucination_rate",
+      "operator": "<=",
+      "threshold": 0.05,
+      "actual": 0.006,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "exit_code": 0
+}
